@@ -1,1 +1,2 @@
-$=require('fs'), [a]=$.readdirSync('/input'),$.writeFileSync('/output/'+a.slice(0,-2)+'out',$.readFileSync('/input/'+a,'utf8').replace(/\d+\n|(.)\1*/g,(a,$) =>a.length+$||''))
+f=require('fs');
+f.writeFileSync((n=f.globSync('/input/*')[0]).replace(/in(.*)in$/,'out$1out'),(''+f.readFileSync(n)).replace(/(.)\1*/g,q=>q.length+q[0]).replace(/.*\n/,''))
